@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тактики CS2</title>
+<meta name="claude:search" content="Сайт команды по CS2 с тактиками за атаку на восьми картах и разделом о составе. Выбираешь карту и переключаешься между тактиками: описание, гранаты и закуп на раунд, расстановка игроков, этапы на мини-карте, раскидки и колл; в разделе команды есть страницы тренера и каждого игрока. Тёмный фиолетовый стиль под логотип команды с буквой F; похоже на стратбук или сайт киберспортивной команды.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3eefb,#0c0913);--panel:light-dark(#ffffff,#161021);--panel2:light-dark(#e8def7,#221933);
+  --ink:light-dark(#1a1226,#efe9fa);--muted:light-dark(#5e516f,#a99bbf);--line:light-dark(#d8cbee,#30254a);
+  --acc:light-dark(#6a22d8,#a46bff);--acc-ink:#fff;--glow:#b26cff;--ct:light-dark(#2b5d8c,#79aee0);
+  --head:#07050b;--head-ink:#f1eafd;--head-muted:#b4a5cf;
+  --title:"Russo One",Impact,"Arial Black",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+
+/* шапка */
+header{background:var(--head);color:var(--head-ink);background-image:radial-gradient(circle at 9% 40%,#5b1fb0aa 0,transparent 34%),radial-gradient(ellipse at 90% -30%,#3a1270 0,transparent 55%)}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-block:22px 16px}
+.logo{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;margin-right:auto}
+.logo img{width:clamp(64px,9vw,92px);height:auto;border-radius:50%;box-shadow:0 0 28px #9b4dff66}
+.logo h1{font-size:clamp(30px,4.6vw,46px)}
+.logo h1 b{color:#c48dff;font-weight:400}
+.logo p{margin:4px 0 0;color:var(--head-muted);font-size:15px;max-width:40ch}
+.views{display:flex;gap:6px;background:#ffffff0f;padding:4px;border-radius:12px}
+.views button{min-height:44px;padding:8px 18px;border:0;border-radius:9px;background:transparent;color:var(--head-ink);font-family:var(--title);font-size:16px}
+.views button[aria-selected=true]{background:#8a3ff0;color:#fff;box-shadow:0 0 18px #9b4dff80}
+nav.maps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.maps button{flex:none;min-height:48px;padding:10px 18px 12px;border:0;border-radius:10px 10px 0 0;background:#ffffff10;color:var(--head-ink);font-family:var(--title);font-size:17px;display:flex;align-items:baseline;gap:8px}
+nav.maps button span{font-family:Inter,sans-serif;font-size:13px;color:var(--head-muted)}
+nav.maps button:hover{background:#ffffff1c}
+nav.maps button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav.maps button[aria-selected=true] span{color:var(--muted)}
+.hpad{height:18px}
+
+/* раскладка тактик */
+main{padding-block:24px 48px}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+aside{position:sticky;top:16px;display:grid;gap:12px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--panel2)}
+.sides button{min-height:44px;border:0;border-radius:9px;background:transparent;font-family:var(--title);font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+.sides button span{font-family:Inter,sans-serif;font-size:12.5px;color:var(--muted)}
+.sides button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.sides button[aria-pressed=true] span{color:inherit;opacity:.8}
+.sides button[data-side=ct][aria-pressed=true]{background:var(--ct);color:light-dark(#fff,#0f1a26)}
+.emptyside{display:grid;gap:10px;padding:clamp(20px,3vw,32px)}
+.emptyside h2{font-size:clamp(24px,3vw,32px)}
+.emptyside p{margin:0;max-width:62ch;color:var(--muted)}
+.emptyside code{font-size:.92em;background:var(--panel2);padding:1px 6px;border-radius:5px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tlist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.tlist button{width:100%;text-align:left;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;gap:4px}
+.tlist button:hover{border-color:var(--muted)}
+.tlist button[aria-current=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.tlist b{font-weight:600;line-height:1.25}
+.tlist small{font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.empty{color:var(--muted);font-size:14px;padding:8px 2px}
+
+
+.badge{display:inline-block;font-size:12.5px;font-weight:600;line-height:1;padding:5px 8px;border-radius:6px;background:var(--panel2);color:var(--ink)}
+.badge.pistol{background:var(--ct);color:light-dark(#fff,#0f1a26)}
+.badge.force{background:light-dark(#e8b45a,#c48a2a);color:#24170a}
+.badge.full{background:var(--acc);color:var(--acc-ink)}
+
+/* тактика */
+.thead{display:grid;gap:10px;margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+.thead h2{font-size:clamp(30px,4.2vw,46px)}
+.thead p{margin:0;max-width:72ch;font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:20px;margin-bottom:12px}
+.viewer{padding:0;overflow:hidden;background:#0a0710;border-color:#2a1d44;color:#efe9fa}
+.vbar{display:flex;align-items:center;gap:8px;padding:10px 12px;flex-wrap:wrap}
+.vbar h3{font-size:18px;margin:0 auto 0 4px}
+.steps{display:flex;gap:4px;flex-wrap:wrap}
+.steps button,.vnav{min-width:44px;min-height:40px;border:1px solid #ffffff2a;border-radius:8px;background:#ffffff10;color:#efe9fa;font-weight:600}
+.steps button[aria-selected=true]{background:#8a3ff0;border-color:#8a3ff0;color:#fff}
+.stage{position:relative;background:#000;aspect-ratio:1/1;display:grid;place-items:center}
+.stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.stage .vnav{position:absolute;top:50%;transform:translateY(-50%);background:#000000a0;border-color:#ffffff40;font-size:20px}
+.stage .prev{left:8px}.stage .next{right:8px}
+.cap{padding:14px 16px 16px;font-size:15.5px;line-height:1.5;min-height:4.5em}
+.cap b{color:#c48dff;font-family:var(--title);font-weight:400;margin-right:6px}
+.nades{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;margin-bottom:16px}
+.nade{border-radius:10px;background:var(--panel2);padding:10px 10px 8px;display:grid;justify-items:center;gap:2px;text-align:center}
+.nade svg{width:34px;height:34px}
+.nade strong{font-family:var(--title);font-weight:400;font-size:26px;line-height:1.1}
+.nade span{font-size:13px;color:var(--muted)}
+.nade.zero{opacity:.45}
+.buy,.roles{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.buy li{padding-left:18px;position:relative}
+.buy li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.sub{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.roles li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.roles li:first-child{border-top:0;padding-top:0}
+.roles b{font-weight:600;color:var(--acc)}
+section.block{margin-top:28px}
+section.block>h3{font-size:24px;margin-bottom:14px}
+.flow{margin:0;padding:0;list-style:none;display:grid;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.flow li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-family:var(--title);font-size:18px;z-index:1}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.flow b{display:block;font-size:17px;margin:7px 0 2px}
+.flow p{margin:0;max-width:75ch}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.notes li{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:8px 12px;background:var(--panel);font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover;object-position:top}
+.gallery button:hover{border-color:var(--acc)}
+.lcap{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:80ch}
+.call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:start;background:linear-gradient(135deg,#4c149e,#7a2fe0);color:#fff;border-radius:14px;padding:20px 22px}
+.call h3{font-size:20px;margin-bottom:6px}
+.call p{margin:0;font-size:17px;max-width:75ch}
+.call button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #ffffffaa;background:transparent;font-weight:600;color:#fff}
+.src{margin-top:24px;font-size:14px;color:var(--muted)}
+
+/* команда */
+.teamhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;margin-bottom:22px}
+.teamhead h2{font-size:clamp(30px,4.2vw,46px)}
+.teamhead p{margin:0;color:var(--muted);max-width:52ch}
+.coachcard{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:var(--head);color:var(--head-ink);border-radius:16px;overflow:hidden;text-decoration:none;background-image:radial-gradient(circle at 100% 0,#5b1fb088 0,transparent 50%)}
+.coachcard img{width:100%;height:100%;object-fit:cover;object-position:top;aspect-ratio:3/4}
+.coachcard div{padding:clamp(18px,3vw,34px);display:grid;align-content:center;gap:10px}
+.coachcard h3{font-size:clamp(26px,3.2vw,36px)}
+.coachcard p{margin:0;color:var(--head-muted);font-size:17px;max-width:52ch}
+.go{justify-self:start;margin-top:6px;padding:10px 16px;border-radius:9px;background:#8a3ff0;color:#fff;font-weight:600}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:18px}
+.pcard{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);text-decoration:none;color:var(--ink)}
+.pcard:hover{border-color:var(--acc)}
+.pcard .ph{aspect-ratio:1/1}
+.pcard div.t{padding:12px 14px 14px;display:grid;gap:4px}
+.pcard b{font-family:var(--title);font-weight:400;font-size:20px}
+.pcard span{color:var(--muted);font-size:14px}
+.ph{width:100%;object-fit:cover;object-position:top;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7a2fe0,#1d0f36 70%);color:#fff;font-family:var(--title);font-size:clamp(40px,6vw,64px)}
+.person{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.person .ph{border-radius:16px;aspect-ratio:3/4;box-shadow:0 0 0 1px var(--line)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;font-weight:600;text-decoration:none}
+.pinfo{display:grid;gap:14px}
+.pinfo h2{font-size:clamp(34px,5vw,52px)}
+.pinfo .lead{font-size:20px;line-height:1.4;margin:0;color:var(--acc);font-weight:600;max-width:40ch}
+.pinfo p{margin:0;font-size:17px;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:8px 12px;border-radius:99px;background:var(--panel2);font-size:15px;font-weight:600}
+.blank{padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.others{margin-top:36px}
+.others h3{font-size:20px;margin-bottom:12px}
+.orow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.orow a{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:99px;background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600}
+.orow a[aria-current=page]{border-color:var(--acc)}
+.orow .ph{width:40px;height:40px;border-radius:50%;font-size:16px}
+
+/* лайтбокс */
+dialog{border:0;padding:0;background:#0a0710;color:#efe9fa;max-width:min(1100px,96vw);width:96vw;max-height:94vh;border-radius:14px;overflow:hidden}
+dialog::backdrop{background:#000c}
+.lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:94vh}
+.lbbar{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.lbbar span{margin-right:auto;font-size:14px;color:#b4a5cf}
+.lbbar button{min-width:44px;min-height:44px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff12;font-size:18px}
+.lbimg{overflow:auto;display:grid;place-items:center;background:#000}
+.lbimg img{max-height:80vh;width:auto;margin:auto}
+.lbcap{padding:10px 14px 14px;font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--muted);font-size:14px}
+
+/* спонсоры */
+.rail{position:fixed;top:50%;transform:translateY(-50%);width:136px;display:none;gap:12px;z-index:5}
+.rail.l{left:calc(50% - 620px - 156px)}.rail.r{right:calc(50% - 620px - 156px)}
+.spn{display:grid;justify-items:center;align-content:center;gap:8px;padding:14px 10px 12px;border:1px dashed var(--line);border-radius:14px;background:var(--panel);text-align:center;text-decoration:none;color:var(--ink)}
+.spn svg,.spn img{width:64px;height:64px;object-fit:contain}
+.spn b{font-family:var(--title);font-weight:400;font-size:15px;line-height:1.15}
+.spn small{font-size:12px;color:var(--muted);line-height:1.3}
+.spn.real{border-style:solid}
+a.spn:hover{border-color:var(--acc)}
+.sstrip{margin-top:40px}
+.sstrip h3{font-size:20px;margin-bottom:12px}
+.sstrip>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.spgrid .spn{padding:18px 16px 16px;gap:10px}
+.spgrid .spn img{width:100%;height:auto;max-height:210px;object-fit:contain}
+.spgrid .spn svg{width:84px;height:84px}
+.spgrid .spn b{font-size:18px}
+@media (min-width:1560px){.rail{display:grid}.sstrip{display:none}}
+
+@media (max-width:980px){.top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  aside{position:static}
+  .tlist{grid-auto-flow:column;grid-auto-columns:minmax(220px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .tlist li{scroll-snap-align:start}
+  .roles li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .call{grid-template-columns:minmax(0,1fr)}
+  .coachcard,.person{grid-template-columns:minmax(0,1fr)}
+  .coachcard img{aspect-ratio:4/3}
+  .person .ph{max-width:420px;aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:no-preference){.tlist button,.gallery button,nav.maps button,.pcard{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b26cff"/><stop offset="1" stop-color="#4c149e"/></linearGradient>
+    <symbol id="i-smoke" viewBox="0 0 40 40"><rect x="12" y="9" width="16" height="26" rx="3" fill="#8d949b"/><rect x="12" y="9" width="6" height="26" rx="3" fill="#b9c0c6"/><rect x="11" y="15" width="18" height="3" fill="#5d6369"/><rect x="11" y="27" width="18" height="3" fill="#5d6369"/><rect x="15" y="4" width="10" height="6" rx="1.5" fill="#4a4f54"/><path d="M25 6h6l-2 9" stroke="#4a4f54" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 40 40"><rect x="12" y="10" width="16" height="25" rx="4" fill="#e9e6dc"/><rect x="12" y="10" width="6" height="25" rx="3" fill="#fffdf6"/><rect x="11" y="22" width="18" height="3" fill="#b8b29f"/><rect x="15" y="5" width="10" height="6" rx="1.5" fill="#5a5850"/><path d="M25 7h6l-2 9" stroke="#5a5850" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 4l3 4M34 31l3 3M4 18h4" stroke="#f0b72f" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-molly" viewBox="0 0 40 40"><path d="M16 14h8v4l3 4v12a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V22l3-4z" fill="#3f7d4a"/><path d="M16 14h3v4l-2 4v14h-2a2 2 0 0 1-2-2V22l3-4z" fill="#5fa36b"/><rect x="17" y="9" width="6" height="6" fill="#d8c7a0"/><path d="M20 9c-4-3 0-6-1-8 4 2 6 5 3 8z" fill="#f0702f"/><path d="M20 8c-1-2 0-3 0-4 1 1 2 3 1 4z" fill="#ffd166"/></symbol>
+    <symbol id="i-he" viewBox="0 0 40 40"><circle cx="20" cy="23" r="12" fill="#5b6b3a"/><path d="M11 20a10 10 0 0 1 7-8" stroke="#83965a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="16" y="7" width="8" height="6" rx="1.5" fill="#3f4a28"/><path d="M24 9h6l-1 10" stroke="#3f4a28" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14 23h12M20 17v12" stroke="#47552d" stroke-width="1.6"/></symbol>
+    <symbol id="i-decoy" viewBox="0 0 40 40"><rect x="13" y="11" width="14" height="23" rx="3" fill="#6e6252"/><rect x="13" y="11" width="5" height="23" rx="2.5" fill="#8e8070"/><circle cx="20" cy="22" r="3" fill="#2b241c"/><rect x="16" y="6" width="8" height="6" rx="1.5" fill="#3a3229"/><path d="M8 18a14 14 0 0 0 0 8M32 18a14 14 0 0 1 0 8" stroke="#c9b48e" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="#mirage">
+        <img src="img/logo.png" alt="Логотип команды" width="92" height="92">
+        <div><h1>Тактики <b>CS2</b></h1><p>Стратбук и состав нашей команды: тактики за атаку на 8 картах.</p></div>
+      </a>
+      <div class="views" role="tablist" aria-label="Разделы">
+        <button role="tab" id="v-tac" data-v="tactics" aria-selected="true">Тактики</button>
+        <button role="tab" id="v-team" data-v="team" aria-selected="false">Команда</button>
+        <button role="tab" id="v-spn" data-v="sponsors" aria-selected="false">Спонсоры</button>
+      </div>
+    </div>
+    <nav class="maps" id="maps" role="tablist" aria-label="Карты"></nav>
+    <div class="hpad" id="hpad" hidden></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout" id="tacView">
+    <aside>
+      <div class="sides" id="sides" role="group" aria-label="Сторона">
+        <button data-side="t" aria-pressed="true">Т<span>атака</span></button>
+        <button data-side="ct" aria-pressed="false">КТ<span>защита</span></button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Тип раунда">
+        <button data-f="all" aria-pressed="true">Все</button>
+        <button data-f="pistol" aria-pressed="false">Пистолетка</button>
+        <button data-f="force" aria-pressed="false">Форсбай</button>
+        <button data-f="full" aria-pressed="false">Фуллбай</button>
+      </div>
+      <ul class="tlist" id="tlist" aria-label="Тактики карты"></ul>
+    </aside>
+    <article id="tac" aria-live="polite"></article>
+  </div>
+  <div id="teamView" hidden></div>
+  <div id="spnView" hidden></div>
+  <section class="sstrip" aria-label="Спонсоры"><h3>Спонсоры</h3><div id="sstrip"></div></section>
+</main>
+<aside class="rail l" id="railL" aria-label="Спонсоры"></aside>
+<aside class="rail r" id="railR" aria-label="Спонсоры"></aside>
+
+<footer>
+  <div class="wrap">Тактики собраны из PDF-материалов команды. Мини-карты и раскидки взяты из этих материалов. Названия команд (NAVI, Vitality, Spirit и др.) указывают, чей раунд разобран.</div>
+</footer>
+
+<dialog id="lb" aria-label="Просмотр изображения">
+  <div class="lb">
+    <div class="lbbar"><span id="lbn"></span><button id="lbp" aria-label="Предыдущее">‹</button><button id="lbx" aria-label="Следующее">›</button><button id="lbc" aria-label="Закрыть">✕</button></div>
+    <div class="lbimg"><img id="lbi" alt=""></div>
+    <div class="lbcap" id="lbt"></div>
+  </div>
+</dialog>
+
+<script src="tactics.js"></script>
+<script src="media.js"></script>
+<script src="team.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const TYPES = { pistol: "Пистолетка", force: "Форсбай", full: "Фуллбай", any: "Закуп не указан" };
+const NADES = [["smoke","Смоки"],["flash","Флешки"],["molly","Молотовы"],["he","HE"],["decoy","Декой"]];
+const SITES = { A: "Точка A", B: "Точка B", "A/B": "A или B по ситуации" };
+const T = window.TACTICS, M = window.MEDIA, TEAM = window.TEAM;
+const PEOPLE = [TEAM.coach, ...TEAM.players];
+T.forEach(t => { t.id = t.key.toLowerCase().replace("_", "-"); t.media = M[t.key] || { maps: [], lineups: [] }; t.side = t.side === "ct" ? "ct" : "t"; });
+const SIDES = { t: "Т — атака", ct: "КТ — защита" };
+
+let mapId = "mirage", side = "t", filter = "all", cur = null, stage = 0, lbList = [], lbIdx = 0;
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+const mapTactics = id => T.filter(t => t.map === id && t.side === side);
+const firstOf = (m, f = filter) => mapTactics(m).find(t => f === "all" || t.type === f) || mapTactics(m)[0];
+
+/* ---------- плавные переходы ---------- */
+const motionOK = () => !matchMedia("(prefers-reduced-motion: reduce)").matches && typeof Element.prototype.animate === "function";
+const fading = new WeakMap();
+function stopFade(el){
+  const f = fading.get(el);
+  if (!f) return;
+  fading.delete(el); clearTimeout(f.timer); f.a.cancel();
+}
+function fadeIn(el, dy = 10){
+  if (!motionOK()) return;
+  el.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: "translateY(0)" }], { duration: 240, easing: "cubic-bezier(.25,.7,.3,1)" });
+}
+function fadeOut(el, done){
+  const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease-in", fill: "forwards" });
+  let fired = false;
+  function finish(){
+    if (fired || fading.get(el) !== f) return;
+    fired = true; fading.delete(el); clearTimeout(f.timer); a.cancel();
+    done();
+  }
+  const f = { a, timer: setTimeout(finish, 150) };
+  a.onfinish = finish;
+  fading.set(el, f);
+}
+function fadeSwap(el, apply){
+  stopFade(el);
+  if (!motionOK() || el.closest("[hidden]")) { apply(); return; }
+  fadeOut(el, () => { apply(); fadeIn(el); });
+}
+
+/* ---------- вид: тактики / команда / спонсоры ---------- */
+let viewFade = null;
+function setView(v){
+  const els = { tactics: $("#tacView"), team: $("#teamView"), sponsors: $("#spnView") };
+  const inc = els[v];
+  const out = Object.values(els).find(el => el !== inc && !el.hidden);
+  document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
+  $("#maps").hidden = v !== "tactics"; $("#hpad").hidden = v === "tactics";
+  $(".sstrip").hidden = $("#railL").hidden = $("#railR").hidden = v === "sponsors";
+  if (viewFade && viewFade.target === v) return true;
+  if (viewFade) { clearTimeout(viewFade.timer); viewFade.a.cancel(); viewFade = null; }
+  if (out) stopFade(out);
+  stopFade(inc);
+  if (!out) return false;
+  const show = () => {
+    out.hidden = true; inc.hidden = false;
+    if (v !== "tactics") scrollTo(0, 0);
+    fadeIn(inc, 12);
+  };
+  if (!motionOK()) { show(); return false; }
+  const a = out.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease-in", fill: "forwards" });
+  let fired = false;
+  function finish(){
+    if (fired || viewFade !== f) return;
+    fired = true; viewFade = null; clearTimeout(f.timer); a.cancel(); show();
+  }
+  const f = { target: v, a, timer: setTimeout(finish, 150) };
+  a.onfinish = finish;
+  viewFade = f;
+  return true;
+}
+
+/* ---------- тактики ---------- */
+function renderMaps(){
+  $("#maps").innerHTML = window.MAPS.map(m => `<button role="tab" data-m="${m.id}" aria-selected="${m.id === mapId}">${esc(m.name)}<span>${mapTactics(m.id).length}</span></button>`).join("");
+}
+function renderList(){
+  const list = mapTactics(mapId).filter(t => filter === "all" || t.type === filter);
+  const html = list.length ? list.map(t => `<li><button data-t="${t.id}" aria-current="${cur && t.id === cur.id}">
+    <b>${esc(t.title)}</b>
+    <small><span class="badge ${t.type}">${TYPES[t.type]}</span>${esc(SITES[t.site])}${t.team ? " · " + esc(t.team) : ""}</small></button></li>`).join("")
+    : `<li class="empty">${mapTactics(mapId).length ? "На этой карте нет тактик такого типа." : `На этой карте пока нет тактик за ${side === "ct" ? "КТ" : "Т"}.`}</li>`;
+  const el = $("#tlist");
+  const sig = mapId + "|" + side + "|" + filter;
+  const changed = el.dataset.sig !== sig;
+  el.dataset.sig = sig;
+  const after = () => { const sel = el.querySelector("[aria-current=true]"); if (sel && innerWidth <= 820) sel.scrollIntoView({ block: "nearest", inline: "nearest" }); };
+  if (changed) fadeSwap(el, () => { el.innerHTML = html; after(); });
+  else { el.innerHTML = html; after(); }
+  document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+  document.querySelectorAll("#sides button").forEach(b => b.setAttribute("aria-pressed", b.dataset.side === side));
+  $("#filters").hidden = !mapTactics(mapId).length;
+}
+function nadeHtml(t){
+  return NADES.filter(([k]) => k !== "decoy" || t.nades.decoy).map(([k, label]) => {
+    const v = t.nades[k] ?? "0";
+    return `<div class="nade${v === "0" ? " zero" : ""}"><svg aria-hidden="true"><use href="#i-${k}"/></svg><strong>${esc(v)}</strong><span>${label}</span></div>`;
+  }).join("");
+}
+function renderTactic(){
+  const t = cur, m = t.media, mapName = window.MAPS.find(x => x.id === t.map).name;
+  const pdf = m.pdf ? `<p class="src">Исходный материал (PDF): <a href="${location.protocol === "file:" ? "../" : ""}${encodeURI(m.pdf)}" target="_blank" rel="noopener">${esc(m.pdf)}</a></p>` : "";
+  fadeSwap($("#tac"), () => { $("#tac").innerHTML = `
+  <div class="thead">
+    <div class="meta"><span class="badge ${t.side === "ct" ? "pistol" : "full"}">${t.side === "ct" ? "КТ" : "Т"}</span><span class="badge ${t.type}">${TYPES[t.type]}</span><span>${esc(mapName)}</span><span>·</span><span>${esc(SITES[t.site])}</span>${t.team ? `<span>·</span><span>по мотивам ${esc(t.team)}</span>` : ""}</div>
+    <h2>${esc(t.title)}</h2>
+    <p>${esc(t.idea)}</p>
+  </div>
+  <div class="top">
+    ${m.maps.length ? `<div class="card viewer">
+      <div class="vbar"><h3>На карте</h3><div class="steps" role="tablist" aria-label="Этапы">${m.maps.map((_, i) => `<button role="tab" data-s="${i}" aria-selected="${i === stage}" aria-label="Этап ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+      <div class="stage">
+        <img id="simg" src="img/${esc(m.maps[stage])}" alt="Мини-карта ${esc(mapName)}, этап ${stage + 1}">
+        ${m.maps.length > 1 ? `<button class="vnav prev" id="sp" aria-label="Предыдущий этап">‹</button><button class="vnav next" id="sn" aria-label="Следующий этап">›</button>` : ""}
+      </div>
+      <div class="cap" id="scap"><b>Этап ${stage + 1}</b>${esc(t.maps[stage] || "")}</div>
+    </div>` : ""}
+    <div class="card">
+      <h3>Закуп на раунд</h3>
+      <div class="nades">${nadeHtml(t)}</div>
+      <div class="sub">Что покупают игроки</div>
+      <ul class="buy">${t.buy.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+      <div class="sub">Расстановка</div>
+      <ul class="roles">${t.roles.map(([w, p]) => `<li><b>${esc(w)}</b><span>${esc(p)}</span></li>`).join("")}</ul>
+    </div>
+  </div>
+  <section class="block"><h3>Ход раунда</h3>
+    <ol class="flow">${t.steps.map(([h, p]) => `<li><div><b>${esc(h)}</b><p>${esc(p)}</p></div></li>`).join("")}</ol>
+  </section>
+  ${t.notes ? `<section class="block"><h3>Главное</h3><ul class="notes">${t.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></section>` : ""}
+  ${m.lineups.length ? `<section class="block"><h3>Раскидка</h3>
+    <div class="gallery">${m.lineups.map((f, i) => `<button data-l="${i}" aria-label="Открыть раскидку ${i + 1}"><img loading="lazy" src="img/${esc(f)}" alt="Раскидка ${i + 1}"></button>`).join("")}</div>
+    <p class="lcap">${esc(t.lineups.join(" "))}</p></section>` : ""}
+  ${t.call ? `<section class="block"><div class="call"><div><h3>Колл для рандомов</h3><p>${esc(t.call)}</p></div><button id="copy">Скопировать колл</button></div></section>` : ""}
+  ${pdf}`; });
+}
+function setStage(i){
+  const m = cur.media; if (!m.maps.length) return;
+  stage = (i + m.maps.length) % m.maps.length;
+  $("#simg").src = "img/" + m.maps[stage];
+  $("#simg").alt = `Мини-карта, этап ${stage + 1}`;
+  $("#scap").innerHTML = `<b>Этап ${stage + 1}</b>${esc(cur.maps[stage] || "")}`;
+  document.querySelectorAll(".steps button").forEach(b => b.setAttribute("aria-selected", +b.dataset.s === stage));
+}
+function renderEmpty(){
+  const mapName = window.MAPS.find(x => x.id === mapId).name;
+  cur = null;
+  setView("tactics"); renderMaps(); renderList();
+  fadeSwap($("#tac"), () => { $("#tac").innerHTML = side === "ct"
+    ? `<div class="card emptyside"><h2>Тактик за КТ на ${esc(mapName)} пока нет</h2>
+      <p>Во всех PDF-материалах команды разобраны раунды за атаку, поэтому сейчас все тактики находятся на стороне Т.</p>
+      <p>Чтобы добавить тактику за защиту, опишите её в <code>tactics.js</code> так же, как остальные, и укажите <code>side: "ct"</code>. Она сама появится в этом разделе.</p>
+      <p><a href="#" data-goside="t">← Открыть тактики за Т</a></p></div>`
+    : `<div class="card emptyside"><h2>На ${esc(mapName)} пока нет тактик за Т</h2></div>`; });
+}
+function selectSide(s){
+  side = s; filter = "all";
+  const t = firstOf(mapId);
+  if (t) go(t.id); else { history.replaceState(null, "", "#" + mapId); renderEmpty(); }
+}
+function select(id){
+  const t = T.find(x => x.id === id) || mapTactics(mapId)[0];
+  if (!t) return renderEmpty();
+  cur = t; mapId = t.map; side = t.side; stage = 0;
+  if (filter !== "all" && t.type !== filter) filter = "all";
+  setView("tactics"); renderMaps(); renderList(); renderTactic();
+  store.set("cs2-last", t.id);
+}
+
+/* ---------- команда ---------- */
+const initials = p => (p.nick || "?").replace(/[^A-Za-zА-Яа-яЁё0-9 ]/g, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+const photo = (p, cls = "ph") => p.photo ? `<img class="${cls}" src="${esc(p.photo)}" alt="${esc(p.nick)}">` : `<div class="${cls}" aria-hidden="true">${esc(initials(p))}</div>`;
+const title = p => p.name ? `${esc(p.nick)} <small style="font-family:Inter,sans-serif;font-size:.4em;color:var(--muted)">${esc(p.name)}</small>` : esc(p.nick);
+
+function renderTeam(){
+  const c = TEAM.coach;
+  const switching = setView("team");
+  const html = `
+  <div class="teamhead"><h2>Наша команда</h2><p>Тренер и пятеро игроков. Нажмите на карточку, чтобы открыть личную страницу.</p></div>
+  <a class="coachcard" href="#coach">
+    <img src="${esc(c.photo)}" alt="${esc(c.nick)}">
+    <div><span class="badge full" style="justify-self:start">${esc(c.role)}</span><h3>${esc(c.nick)}${c.name ? " · " + esc(c.name) : ""}</h3><p>${esc(c.lead)}</p><span class="go">Страница тренера</span></div>
+  </a>
+  <div class="players">${TEAM.players.map(p => `<a class="pcard" href="#${esc(p.id)}">${photo(p)}<div class="t"><b>${esc(p.nick)}</b><span>${esc(p.role || "Роль не указана")}</span></div></a>`).join("")}</div>`;
+  if (switching) $("#teamView").innerHTML = html;
+  else fadeSwap($("#teamView"), () => { $("#teamView").innerHTML = html; scrollTo(0, 0); });
+}
+
+function renderPerson(id){
+  const p = PEOPLE.find(x => x.id === id);
+  const switching = setView("team");
+  const isCoach = p === TEAM.coach;
+  const about = Array.isArray(p.about) ? p.about : (p.about ? [p.about] : []);
+  const html = `
+  <a class="back" href="#team">← Вся команда</a>
+  <div class="person">
+    ${photo(p)}
+    <div class="pinfo">
+      <span class="badge full" style="justify-self:start">${esc(p.role || "Игрок")}</span>
+      <h2>${title(p)}</h2>
+      ${p.lead ? `<p class="lead">${esc(p.lead)}</p>` : ""}
+      ${about.length ? about.map(a => `<p>${esc(a)}</p>`).join("") : `<div class="blank">Описание игрока пока не заполнено. Добавьте ник, имя, роль и пару слов о нём в файле <b>team.js</b>.</div>`}
+      ${p.strengths ? `<div><div class="sub">${isCoach ? "Сильные стороны" : "Сильные стороны"}</div><ul class="chips">${p.strengths.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+    </div>
+  </div>
+  <div class="others"><h3>Состав</h3><div class="orow">${PEOPLE.map(x => `<a href="#${esc(x.id)}"${x.id === id ? ' aria-current="page"' : ""}>${photo(x)}<span>${esc(x.nick)}</span></a>`).join("")}</div></div>`;
+  if (switching) $("#teamView").innerHTML = html;
+  else fadeSwap($("#teamView"), () => { $("#teamView").innerHTML = html; scrollTo(0, 0); });
+}
+
+/* ---------- спонсоры ---------- */
+const EMBLEMS = [
+  '<path d="M32 4l24 14v28L32 60 8 46V18z" fill="url(#sg)"/><path d="M32 16l13 8v16l-13 8-13-8V24z" fill="none" stroke="#fff" stroke-width="3"/>',
+  '<path d="M32 4l24 8v18c0 16-11 26-24 30C19 56 8 46 8 30V12z" fill="url(#sg)"/><path d="M22 32l7 7 13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  '<circle cx="32" cy="32" r="28" fill="url(#sg)"/><path d="M35 12L20 35h11l-3 17 16-24H33z" fill="#fff"/>',
+  '<rect x="10" y="10" width="44" height="44" rx="8" transform="rotate(45 32 32)" fill="url(#sg)"/><path d="M20 38l12-12 12 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M20 28l12-12 12 12" fill="none" stroke="#ffffff88" stroke-width="4" stroke-linecap="round"/>',
+  '<circle cx="32" cy="32" r="28" fill="url(#sg)"/><path d="M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/>',
+  '<rect x="6" y="6" width="52" height="52" rx="14" fill="url(#sg)"/><circle cx="32" cy="32" r="12" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 12v8M32 44v8M12 32h8M44 32h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+];
+const SLOTS = [["Ваш бренд","Место свободно"],["Партнёр","Станьте партнёром"],["Ваш логотип","Место свободно"],["Спонсор","Поддержите команду"],["Ваша реклама","Место свободно"],["Стань спонсором","Напишите нам"]];
+const emblem = i => `<svg viewBox="0 0 64 64" aria-hidden="true">${EMBLEMS[i % EMBLEMS.length]}</svg>`;
+function sponsorHtml(i){
+  const s = (TEAM.sponsors || [])[i];
+  if (s && s.name) {
+    const inner = `${s.logo ? `<img src="${esc(s.logo)}" alt="">` : emblem(i)}<b>${esc(s.name)}</b>${s.note ? `<small>${esc(s.note)}</small>` : ""}`;
+    return s.url ? `<a class="spn real" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="spn real">${inner}</div>`;
+  }
+  return `<div class="spn">${emblem(i)}<b>${SLOTS[i][0]}</b><small>${SLOTS[i][1]}</small></div>`;
+}
+function renderSponsors(){
+  const all = [0,1,2,3,4,5].map(sponsorHtml);
+  $("#railL").innerHTML = all.slice(0, 3).join("");
+  $("#railR").innerHTML = all.slice(3).join("");
+  $("#sstrip").innerHTML = all.join("");
+}
+function renderSponsorsView(){
+  const switching = setView("sponsors");
+  const html = `
+  <div class="teamhead"><h2>Спонсоры и партнёры</h2><p>Те, кто поддерживает команду. Свободные места открыты для новых спонсоров и партнёров.</p></div>
+  <div class="spgrid">${[0,1,2,3,4,5].map(sponsorHtml).join("")}</div>`;
+  if (switching) $("#spnView").innerHTML = html;
+  else fadeSwap($("#spnView"), () => { $("#spnView").innerHTML = html; scrollTo(0, 0); });
+}
+
+/* ---------- маршрутизация ---------- */
+function route(){
+  const h = location.hash.slice(1);
+  if (h === "team") return renderTeam();
+  if (h === "sponsors") return renderSponsorsView();
+  if (PEOPLE.some(p => p.id === h)) return renderPerson(h);
+  if (T.some(t => t.id === h)) return select(h);
+  if (window.MAPS.some(m => m.id === h)) { mapId = h; const f = firstOf(h); return f ? select(f.id) : renderEmpty(); }
+  select(store.get("cs2-last") || mapTactics(mapId)[0].id);
+}
+const go = h => { if (location.hash === "#" + h) route(); else location.hash = h; };
+
+/* ---------- лайтбокс ---------- */
+function openLb(list, i){ lbList = list; lbIdx = i; showLb(); const d = $("#lb"); if (!d.open) d.showModal(); }
+function showLb(){
+  const it = lbList[lbIdx];
+  $("#lbi").src = it.src; $("#lbi").alt = it.cap;
+  $("#lbt").textContent = it.cap; $("#lbn").textContent = `${lbIdx + 1} / ${lbList.length}`;
+  $("#lbp").hidden = $("#lbx").hidden = lbList.length < 2;
+}
+function stepLb(d){ lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); }
+
+/* ---------- события ---------- */
+document.querySelector(".views").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  const v = b.dataset.v;
+  go(v === "tactics" ? (cur ? cur.id : mapId) : v);
+});
+$("#maps").addEventListener("click", e => {
+  const b = e.target.closest("button[data-m]"); if (!b) return;
+  const first = firstOf(b.dataset.m);
+  if (first) go(first.id); else { mapId = b.dataset.m; go(mapId); }
+});
+$("#sides").addEventListener("click", e => {
+  const b = e.target.closest("button[data-side]"); if (b && b.dataset.side !== side) selectSide(b.dataset.side);
+});
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  filter = b.dataset.f;
+  const first = mapTactics(mapId).find(t => filter === "all" || t.type === filter);
+  if (first && cur && filter !== "all" && cur.type !== filter) { history.replaceState(null, "", "#" + first.id); cur = first; stage = 0; renderTactic(); store.set("cs2-last", first.id); }
+  renderList();
+});
+$("#tlist").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) go(b.dataset.t); });
+$("#tac").addEventListener("click", e => {
+  const gs = e.target.closest("[data-goside]"); if (gs) { e.preventDefault(); return selectSide(gs.dataset.goside); }
+  const s = e.target.closest(".steps button"); if (s) return setStage(+s.dataset.s);
+  if (e.target.closest("#sp")) return setStage(stage - 1);
+  if (e.target.closest("#sn")) return setStage(stage + 1);
+  if (e.target.id === "simg") return openLb(cur.media.maps.map((f, i) => ({ src: "img/" + f, cap: `Этап ${i + 1}. ${cur.maps[i] || ""}` })), stage);
+  const l = e.target.closest(".gallery button");
+  if (l) return openLb(cur.media.lineups.map((f, i) => ({ src: "img/" + f, cap: `Раскидка ${i + 1}. ${cur.lineups[i] || cur.lineups[0] || ""}` })), +l.dataset.l);
+  if (e.target.id === "copy") navigator.clipboard.writeText(cur.call).then(() => { e.target.textContent = "Скопировано"; }, () => { e.target.textContent = "Не удалось — выделите текст"; });
+});
+$("#lbp").addEventListener("click", () => stepLb(-1));
+$("#lbx").addEventListener("click", () => stepLb(1));
+$("#lbc").addEventListener("click", () => $("#lb").close());
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") $("#lb").close(); });
+addEventListener("keydown", e => {
+  const k = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0; if (!k) return;
+  if ($("#lb").open) return stepLb(k);
+  if (!$("#tacView").hidden && cur && cur.media.maps.length > 1 && !e.target.closest("nav,.tlist")) setStage(stage + k);
+});
+addEventListener("hashchange", route);
+addEventListener("claude:export", e => e.detail.setRows("#tac", T.map(t => ({
+  "Карта": window.MAPS.find(m => m.id === t.map).name, "Сторона": SIDES[t.side], "Тактика": t.title, "Тип": TYPES[t.type], "Точка": SITES[t.site],
+  "Описание": t.idea, "Гранаты": NADES.filter(([k]) => t.nades[k]).map(([k, l]) => `${l}: ${t.nades[k]}`).join(", "),
+  "Закуп": t.buy.join("; "), "Расстановка": t.roles.map(r => r.join(" — ")).join("; "),
+  "Ход раунда": t.steps.map(s => s.join(": ")).join(" | "), "Колл": t.call || ""
+}))));
+
+renderSponsors();
+route();
+}
+</script>
+</body>
+</html>
