@@ -16,11 +16,11 @@ window.TEAM = {
     strengths: ["Разбор игр и демок", "Подготовка тактик", "Командный дух", "Спокойствие в сложных матчах"]
   },
   players: [
-    { id: "player-1", nick: "Игрок 1", name: "", role: "Капитан / коллер", photo: null, about: "" },
-    { id: "player-2", nick: "Игрок 2", name: "", role: "Снайпер (AWP)",    photo: null, about: "" },
-    { id: "player-3", nick: "Игрок 3", name: "", role: "Энтри-фраггер",    photo: null, about: "" },
-    { id: "player-4", nick: "Игрок 4", name: "", role: "Саппорт",          photo: null, about: "" },
-    { id: "player-5", nick: "Игрок 5", name: "", role: "Люркер",           photo: null, about: "" }
+    { id: "player-1", nick: "F1UZZIX",  name: "", role: "Капитан / коллер", photo: null, about: "" },
+    { id: "player-2", nick: "Kirill",   name: "", role: "Снайпер (AWP)",    photo: null, about: "" },
+    { id: "player-3", nick: "Sh1zzz",   name: "", role: "Энтри-фраггер",    photo: null, about: "" },
+    { id: "player-4", nick: "Myxuch",   name: "", role: "Саппорт",          photo: null, about: "" },
+    { id: "player-5", nick: "Ikyoresu", name: "", role: "Люркер",           photo: null, about: "" }
   ],
   // Спонсоры — до 6 штук: первые три слева, остальные справа.
   // Формат: { name: "Название", note: "1–2 слова", logo: "img/sponsors/файл.png", url: "https://..." }
