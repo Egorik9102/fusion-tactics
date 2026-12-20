@@ -196,6 +196,55 @@ a.spn:hover{border-color:var(--acc)}
 .spgrid .spn img{width:100%;height:auto;max-height:210px;object-fit:contain}
 .spgrid .spn svg{width:84px;height:84px}
 .spgrid .spn b{font-size:18px}
+/* ---------- раздел «Игроки» ---------- */
+.proform{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.proform input{flex:1 1 240px;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
+.proform input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.proform button{min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:15px;cursor:pointer}
+.proform .ghost,.ghost{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.ghost.danger{color:#e05a5a;border-color:#e05a5a55}
+.proflex{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.procard{position:relative;display:block;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 14px 14px;text-align:center}
+.procard a{display:grid;justify-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.procard img,.avf{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--panel2)}
+.avf{display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.avf.big{width:110px;height:110px;font-size:34px}
+.avf.sm{width:36px;height:36px;font-size:14px;flex:none}
+.procard b.nm,.procard>a>b{font-size:17px}
+.procard.demo{border-style:dashed}
+.demotag{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted)}
+.demotag.inline{margin:0 0 0 8px;vertical-align:middle}
+.pdel{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:8px;background:var(--panel2);color:var(--muted);cursor:pointer;font-size:14px;line-height:1}
+.pdel:hover{color:#e05a5a}
+.qstat{display:flex;gap:12px;justify-content:center;font-family:Inter,sans-serif}
+.qstat span{display:grid;gap:1px}
+.qstat i{font-style:normal;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.qstat b{font-size:15px}
+.lvb{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--lvc) 18%,transparent);color:var(--lvc);font-weight:800;font-size:13px;font-family:Inter,sans-serif;border:1px solid color-mix(in srgb,var(--lvc) 45%,transparent)}
+.lvb small{font-weight:600;opacity:.8;font-size:11px}
+.pnotice{padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.pnotice code,.perror code,.blank code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.92em}
+.perror{padding:12px 16px;border:1px solid #e05a5a55;border-left:4px solid #e05a5a;border-radius:10px;background:var(--panel);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pdemohint{margin-top:16px;font-size:14.5px}
+.proload{padding:28px 16px;color:var(--muted);text-align:center}
+.prohead{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-bottom:14px}
+.prohead img,.prohead .avf{width:96px;height:96px;border-radius:16px;object-fit:cover;flex:none}
+.phinfo{flex:1 1 240px}
+.phinfo h2{margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pcountry{margin:0;color:var(--muted);font-size:14px}
+.pnote{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:70ch}
+.phact{display:grid;gap:8px;justify-items:end}
+.phact a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.pstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:18px}
+.pstats div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;text-align:center;display:grid;gap:4px}
+.pstats i{font-style:normal;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.pstats b{font-size:22px;font-family:var(--title)}
+.pmatch{width:100%;border-collapse:collapse;font-size:15px}
+.pmatch th{text-align:left;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.pmatch td{padding:10px;border-bottom:1px solid var(--line)}
+.pw{color:#43b581;font-weight:700}
+.pl{color:#e05a5a;font-weight:700}
+.pempty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
 @media (min-width:1560px){.rail{display:grid}.sstrip{display:none}}
 
 @media (max-width:980px){.top{grid-template-columns:minmax(0,1fr)}}
@@ -235,6 +284,7 @@ a.spn:hover{border-color:var(--acc)}
       <div class="views" role="tablist" aria-label="Разделы">
         <button role="tab" id="v-tac" data-v="tactics" aria-selected="true">Тактики</button>
         <button role="tab" id="v-team" data-v="team" aria-selected="false">Команда</button>
+        <button role="tab" id="v-pro" data-v="player" aria-selected="false">Игроки</button>
         <button role="tab" id="v-spn" data-v="sponsors" aria-selected="false">Спонсоры</button>
       </div>
     </div>
@@ -261,6 +311,7 @@ a.spn:hover{border-color:var(--acc)}
     <article id="tac" aria-live="polite"></article>
   </div>
   <div id="teamView" hidden></div>
+  <div id="proView" hidden></div>
   <div id="spnView" hidden></div>
   <section class="sstrip" aria-label="Спонсоры"><h3>Спонсоры</h3><div id="sstrip"></div></section>
 </main>
@@ -282,6 +333,7 @@ a.spn:hover{border-color:var(--acc)}
 <script src="tactics.js"></script>
 <script src="media.js"></script>
 <script src="team.js"></script>
+<script src="profile.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -332,7 +384,7 @@ function fadeSwap(el, apply){
 /* ---------- вид: тактики / команда / спонсоры ---------- */
 let viewFade = null;
 function setView(v){
-  const els = { tactics: $("#tacView"), team: $("#teamView"), sponsors: $("#spnView") };
+  const els = { tactics: $("#tacView"), team: $("#teamView"), player: $("#proView"), sponsors: $("#spnView") };
   const inc = els[v];
   const out = Object.values(els).find(el => el !== inc && !el.hidden);
   document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
@@ -534,8 +586,10 @@ function renderSponsorsView(){
 }
 
 /* ---------- маршрутизация ---------- */
+window.__site = { setView, fadeSwap };
 function route(){
   const h = location.hash.slice(1);
+  if (h === "player" || h.startsWith("player/")) return window.PLAYERS.render(h);
   if (h === "team") return renderTeam();
   if (h === "sponsors") return renderSponsorsView();
   if (PEOPLE.some(p => p.id === h)) return renderPerson(h);
